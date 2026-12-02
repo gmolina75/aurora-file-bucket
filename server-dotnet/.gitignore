@@ -1,5 +1,11 @@
 # Local runtime state created by the zero-configuration fallback (contentRoot/data).
-data/
+# Anchored to the root of this project on purpose: a bare "data/" also matches the
+# source folder "Data/" on Windows, where paths are case-insensitive, and would
+# silently exclude the SQLite repositories from the repository.
+/data/
+
+# The Data/ folder holds source code, never local state. Always track it.
+!Data/
 
 # Local database files (defensive: the repo root .gitignore already covers *.db).
 *.db
