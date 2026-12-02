@@ -31,6 +31,7 @@ Todo lo anterior está implementado y verificado en local:
 | `python scripts/e2e.py` | Correcto: SHA-256 idéntico bit a bit y staging reembolsado |
 | `dotnet list package --vulnerable` | Sin paquetes vulnerables en servidor ni cliente |
 | CI (`.github/workflows/ci.yml`) | Compila, ejecuta `dotnet test`, `pytest` y el e2e en cada PR |
+| `git clone` limpio + `dotnet build` | Compila sin errores: el repositorio está completo |
 
 ### Diferencias declaradas respecto de `docs/SPEC.md`
 
