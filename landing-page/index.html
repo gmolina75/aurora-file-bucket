@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aurora File Bucket — Transferencia confiable de archivos de hasta 100 GB</title>
+  <title>Aurora File Bucket — Transferencia de archivos de hasta 100 GB</title>
   <style>
     :root {
       --bg: #0B1120;
@@ -87,27 +87,31 @@
     <header>
       <span class="badge">Open Source · Monorepo · 100 GB Ready</span>
       <h1>Aurora File Bucket</h1>
-      <p class="lead">Transferencia fragmentada, comprimida y reanudable de archivos masivos de hasta 100 GB hacia servidores Windows Server (IIS + ASP.NET), con clientes nativos en .NET y Python y autenticación OAuth con Google.</p>
+      <p class="lead">Transferencia resumida e integridad-verificada de archivos de hasta 100 GB desde estaciones Windows (.NET) y Linux (Python) a servidores Windows Server + IIS + ASP.NET.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="../docs/SPEC.md">Leer especificación técnica</a>
-        <a class="btn btn-secondary" href="../contracts/openapi.yaml">Ver contrato OpenAPI</a>
+        <a class="btn btn-primary" href="../docs/SPEC.md">Especificación técnica</a>
+        <a class="btn btn-secondary" href="../contracts/openapi.yaml">Contrato OpenAPI</a>
       </div>
     </header>
     <section class="grid">
       <article class="item">
+        <h2>Cómo funciona</h2>
+        <p>1. <strong>Cortar:</strong> el cliente calcula hashes SHA-256, divide el archivo en chunks (4-32 MiB) y comprime con Zstandard.<br>2. <strong>Subir:</strong> los chunks via PUT/PATCH a <code>/v1/uploads/{id}/parts/{n}</code> con resumen de integridad.<br>3. <strong>Reconstruir:</strong> el servidor ensambla los chunks en un folder temporal y, al completar, verifica el hash global antes de mover el archivo a la bóveda.</p>
+      </article>
+      <article class="item">
         <h2>Receptor ASP.NET + IIS</h2>
-        <p>Streaming directo a NTFS sin buffering en memoria, bóvedas aisladas, limpieza inmediata de staging y panel SignalR en vivo.</p>
+        <p>Streaming directo a NTFS (< 64 MB RAM), bóvedas aisladas con cuota, verificación SHA-256 bit-a-bit y limpieza automática de staging.</p>
       </article>
       <article class="item">
         <h2>Clientes Windows y Linux</h2>
-        <p>Emisores en .NET 10 y Python 3.12+ con compresión adaptativa Zstandard, token bucket y reanudación persistente en SQLite.</p>
+        <p>Emisores en .NET 10 y Python 3.12+ con compresión adaptativa, token bucket y reanudación persistente en SQLite.</p>
       </article>
       <article class="item">
-        <h2>OAuth Google + Token Rotativo</h2>
-        <p>Inicio de sesión con cuenta de Google (PKCE) y rotación automática de JWT entre bloques para cargas de varias horas.</p>
+        <h2>Autenticación</h2>
+        <p>JWT efímero de 20 minutos + refresh token de un solo uso. El cliente se autentica vía <code>POST /v1/auth/login</code> con usuario y contraseña locales.</p>
       </article>
     </section>
-    <footer>Aurora File Bucket · Licencia MIT · Alojado en GitHub Pages</footer>
+    <footer>Aurora File Bucket — MIT License — Hosted on GitHub Pages</footer>
   </div>
 </body>
 </html>
