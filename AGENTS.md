@@ -14,7 +14,7 @@ Read these before changing anything; they are the source of truth, in this order
 
 ## Setup commands
 
-- .NET SDK 8.0+ (targets `net8.0`): `dotnet restore aurora-file-bucket.sln`
+- .NET SDK 10.0+ (targets `net10.0`): `dotnet restore aurora-file-bucket.sln`
 - .NET build: `dotnet build aurora-file-bucket.sln`
 - .NET tests: `dotnet test aurora-file-bucket.sln`
 - Python 3.12+: `python -m pip install -e ./client-python` then `python -m pip install pytest`
@@ -25,7 +25,7 @@ Read these before changing anything; they are the source of truth, in this order
 ## Project layout
 
 - `server-dotnet/` — ASP.NET Core receiver: streaming chunk ingest, Zstandard decompression, SHA-256 verification, vault isolation, background assembly worker, orphan purge. Published to IIS via `web.config`.
-- `client-dotnet/` — .NET 8 CLI sender for Windows. Single-file publishable.
+- `client-dotnet/` — .NET 10 CLI sender for Windows. Single-file publishable.
 - `client-python/` — Python 3.12+ CLI sender for Linux (`aurora_sender` package, entry point `aurora-send`).
 - `contracts/` — `openapi.yaml`, the shared API contract.
 - `docs/` — `SPEC.md` (design), `PROTOCOL.md` (normative behaviour), `assets/`.

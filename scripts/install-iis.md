@@ -3,7 +3,7 @@
 ## Prerequisitos
 
 - Windows Server con IIS instalado
-- .NET 8.0 Hosting Bundle instalado en el servidor
+- .NET 10.0 Hosting Bundle instalado en el servidor
 - Puerto 80/443 libre (o usar puerto alternativo)
 
 ## Paso 1: Publicar el sitio
