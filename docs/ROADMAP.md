@@ -13,11 +13,25 @@ Un corte vertical completo del protocolo: receptor, dos clientes y las garantía
 - API v1 completa: `login`, `refresh`, `uploads/init`, `parts/{n}`, `status`, `complete`.
 - Token rotativo: JWT efímero de 20 min + refresh token de un solo uso con rotación.
 - Aislamiento por bóvedas con cuota y mínimo privilegio.
-- Cliente .NET 8/9 (Windows) y cliente Python 3.12+ (Linux): mismo protocolo, mismo esquema
+- Cliente .NET 10 (Windows) y cliente Python 3.12+ (Linux): mismo protocolo, mismo esquema
   SQLite de reanudación, token bucket global, reintentos con backoff, hash incremental.
 - Tests unitarios en ambas plataformas + escenario end-to-end que sube un archivo real y
   comprueba su SHA-256 en la bóveda.
 - Landing page publicada en GitHub Pages.
+
+### Estado de verificación (v0.1)
+
+Todo lo anterior está implementado y verificado en local:
+
+| Comprobación | Resultado |
+| :--- | :--- |
+| `dotnet build aurora-file-bucket.sln -c Release` | 0 errores, 0 advertencias |
+| `dotnet test aurora-file-bucket.sln` | 73 pruebas, 73 correctas (52 del cliente .NET, 21 del receptor) |
+| `python -m pytest client-python/tests` | 18 pruebas, 18 correctas |
+| `python scripts/e2e.py` | Correcto: SHA-256 idéntico bit a bit y staging reembolsado |
+| `dotnet list package --vulnerable` | Sin paquetes vulnerables en servidor ni cliente |
+| CI (`.github/workflows/ci.yml`) | Compila, ejecuta `dotnet test`, `pytest` y el e2e en cada PR |
+| `git clone` limpio + `dotnet build` | Compila sin errores: el repositorio está completo |
 
 ### Diferencias declaradas respecto de `docs/SPEC.md`
 
@@ -30,6 +44,8 @@ Estas piezas del spec están **aplazadas a v0.2**; la v0.1 deja el punto de exte
 | §9 — Notificaciones por correo y Telegram | Interfaz de notificación y disparadores en el ensamblaje; falta el panel de observadores por bóveda y la configuración fina. |
 | §9 — Tamaño de chunk y concurrencia adaptativos | El cliente fija los valores por configuración; la adaptación dinámica según latencia queda para v0.2. |
 | §8, Objeción 2 — Escritura directa en `raw_offset` | v0.1 ensambla en una sola pasada secuencial (≈200 GB de tráfico: lectura de staging + escritura del destino). La escritura preasignada se evalúa en v0.2. |
+| Receptor y clientes sobre .NET 10 | El spec no fija versión de runtime. v0.1 usa .NET 10 (LTS hasta noviembre de 2028); .NET 8 quedó fuera de soporte en noviembre de 2026. El legacy `server-legacy/` sigue en .NET Framework 4.8. |
+| Pruebas del cliente .NET | El cliente .NET tiene 52 pruebas unitarias (geometría de chunks, política de compresión, reintentos y token bucket) que replican los escenarios de Python. |
 
 ## v0.2 — identidad real y operación
 

@@ -7,7 +7,7 @@ Monorepo **open source** para transferencia **fiable**, **reanudable** y verific
 | Directorio | Propósito |
 | :--- | :--- |
 | `server-dotnet/` | Receptor ASP.NET Core en IIS: ingestión de chunks por streaming, descompresión Zstandard, verificación SHA-256, limpieza inmediata de staging, aislamiento por bóvedas y dashboard administrativo en tiempo real con SignalR. |
-| `client-dotnet/` | Cliente CLI nativo en .NET 8/9 para estaciones de trabajo y servidores **Windows**. |
+| `client-dotnet/` | Cliente CLI nativo en .NET 10 para estaciones de trabajo y servidores **Windows**. |
 | `client-python/` | Cliente CLI en Python 3.12+ para servidores y pipelines **Linux**. |
 | `landing-page/` | Página estática publicada automáticamente en **GitHub Pages** (`github.io`). |
 | `contracts/openapi.yaml` | Contrato HTTP v1 compartido: plano de control, subida de chunks y refresco de tokens rotativos. |

@@ -25,7 +25,7 @@ Este documento define la especificación técnica inicial para un proyecto de **
 La solución se divide en dos capas desacopladas que se comunican exclusivamente por HTTPS:
 
 - **Servidor receptor en la nube (ASP.NET sobre IIS):** Único punto de entrada en Windows Server. Gestiona la autenticación con token rotativo, registra el manifiesto de bloques en base de datos, recibe fragmentos binarios por *streaming* directo a disco y ejecuta el reensamblaje, descompresión y validación final de hashes.
-- **Clientes de envío multiplataforma (.NET y Python):** Dos implementaciones equivalentes bajo un mismo contrato OpenAPI: un cliente nativo en **.NET 8/9 para Windows** y un cliente en **Python 3.12+ para Linux**. El usuario designa el archivo de 100 GB y el cliente orquesta el cálculo de hashes, particionamiento, compresión, control de ancho de banda y subida reanudable.
+- **Clientes de envío multiplataforma (.NET y Python):** Dos implementaciones equivalentes bajo un mismo contrato OpenAPI: un cliente nativo en **.NET 10 para Windows** y un cliente en **Python 3.12+ para Linux**. El usuario designa el archivo de 100 GB y el cliente orquesta el cálculo de hashes, particionamiento, compresión, control de ancho de banda y subida reanudable.
 
 # 2. Flujo de procesamiento y estrategia de fragmentación
 
@@ -50,7 +50,7 @@ Como muestra la Figura 2, elegir **16 MiB** mantiene la transferencia en **6,400
 
 Ambos clientes implementan exactamente el mismo protocolo HTTP, formato de manifiesto y base de datos local `SQLite` para reanudación, permitiendo intercambiar equipos sin cambiar el servidor.
 
-| Aspecto técnico | Cliente Windows (.NET 8 / 9) | Cliente Linux (Python 3.12+) |
+| Aspecto técnico | Cliente Windows (.NET 10) | Cliente Linux (Python 3.12+) |
 | :--- | :--- | :--- |
 | **Empaquetado y despliegue** | Binario único autocontenido (`publish -p:PublishSingleFile=true`) sin dependencias externas. | Paquete CLI (`pipx` / `venv` o binario `shiv`) ideal para servidores y cronjobs Linux. |
 | **Lectura y hashing** | `FileStream` con `SequentialScan` + `IncrementalHash` (`SHA256`) y `System.Buffers.ArrayPool`. | Lectura por bloques (`memoryview`) + `hashlib.sha256()` sin copias innecesarias. |
